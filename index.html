@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SmartLearn - Learn to Code</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="landing-page">
+  <header class="navbar landing-navbar">
+    <a class="brand-box" href="index.html" aria-label="SmartLearn home">SmartLearn</a>
+    <button data-open-login class="btn login-nav-btn" type="button">Log In</button>
+  </header>
+  <main>
+    <div id="landing-section">
+      <section class="landing-hero">
+        <div class="hero-content">
+          <p class="eyebrow">YOUR PROGRAMMING LEARNING SPACE</p>
+          <p class="banner-brand">SmartLearn</p>
+          <h1>Learn, practice, and grow</h1>
+          <p class="hero-copy">Build your programming skills with quizzes for C, C++, Java, and Python. Choose your level, track your progress, and get a personalized difficulty recommendation.</p>
+          <button data-open-login class="btn hero-login-btn" type="button">Get Started - Log In</button>
+        </div>
+        <div class="hero-decoration" aria-hidden="true"><div class="code-window"><div class="window-dots"><i></i><i></i><i></i></div><p><span>01</span> Learn at your own pace</p><p><span>02</span> Practice with quizzes</p><p><span>03</span> See your progress</p></div></div>
+      </section>
+
+      <section class="landing-content how-section">
+        <p class="eyebrow">A SIMPLE WAY TO KEEP LEARNING</p>
+        <h2>Build your skills one step at a time</h2>
+        <div class="landing-cards three-columns">
+          <article class="landing-card"><span class="step-number">01</span><h3>Choose a language</h3><p>Pick C, C++, Java, or Python and focus on the code you want to practice.</p></article>
+          <article class="landing-card"><span class="step-number">02</span><h3>Set your level</h3><p>Start with Easy, Medium, or Hard. Work through questions at your own pace.</p></article>
+          <article class="landing-card"><span class="step-number">03</span><h3>Review your progress</h3><p>See your quiz results and get a suggested difficulty for your next practice.</p></article>
+        </div>
+      </section>
+
+      <section class="language-section">
+        <div class="landing-content">
+          <p class="eyebrow">FOUR LANGUAGES TO EXPLORE</p>
+          <h2>What would you like to learn?</h2>
+          <div class="landing-cards language-cards">
+            <article class="language-card"><span class="language-mark">C</span><h3>C</h3><p>Practice core programming concepts.</p></article>
+            <article class="language-card"><span class="language-mark">C++</span><h3>C++</h3><p>Build confidence with C++ topics.</p></article>
+            <article class="language-card"><span class="language-mark">J</span><h3>Java</h3><p>Strengthen your Java foundations.</p></article>
+            <article class="language-card"><span class="language-mark">Py</span><h3>Python</h3><p>Practice Python from basics onward.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-content tools-section">
+        <div class="tools-copy"><p class="eyebrow">MADE FOR STEADY PROGRESS</p><h2>Practice, learn, and come back stronger</h2><p class="hero-copy">SmartLearn brings your quizzes, study notes, results, and AI-based difficulty recommendations together in one place.</p></div>
+        <div class="tools-list"><p><span>✓</span> Multiple-choice quizzes from the question bank</p><p><span>✓</span> Study notes for all four languages</p><p><span>✓</span> Results calculated and saved by the backend</p><p><span>✓</span> Difficulty recommendations based on quiz history</p></div>
+      </section>
+
+      <footer class="landing-footer"><a class="brand-box" href="index.html">SmartLearn</a><p>Learn at your own pace. Keep moving forward.</p></footer>
+    </div>
+
+    <section id="auth-section" class="auth-section" hidden>
+      <div class="card auth-box">
+        <button id="back-home-btn" class="back-home" type="button">Back to home</button>
+        <h1 class="brand">SmartLearn</h1><h2 id="auth-title">Student Login</h2>
+        <form id="auth-form">
+          <div class="form-group" id="name-group" hidden><label for="name">Full Name</label><input type="text" id="name" autocomplete="name" placeholder="Enter your name"></div>
+          <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" required autocomplete="email" placeholder="student@example.com"></div>
+          <div class="form-group"><label for="password">Password</label><input type="password" id="password" required autocomplete="current-password" placeholder="At least 8 characters"></div>
+          <button type="submit" class="btn btn-full" id="auth-btn">Log In</button>
+        </form>
+        <p id="auth-message" class="form-message" role="status" aria-live="polite"></p>
+        <p class="auth-toggle"><span id="toggle-text">Don't have an account?</span> <a href="#" id="toggle-auth">Register</a></p>
+      </div>
+    </section>
+  </main>
+  <script src="js/render-config.js"></script><script src="js/data.js"></script><script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: smartlearn-api
+    runtime: python
+    plan: 0.5c-512mb
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: >-
+      python -c 'import database; database.initialize_database()' &&
+      gunicorn app:app --bind 0.0.0.0:$PORT --workers 1
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.3
+      - key: SMARTLEARN_DATABASE_PATH
+        value: /var/data/smartlearn.db
+    disk:
+      name: smartlearn-sqlite
+      mountPath: /var/data
+      sizeGB: 1
+
+  - type: web
+    name: smartlearn-frontend
+    runtime: static
+    rootDir: ai-tutor-frontend/ai-tutor-frontend
+    buildCommand: bash render-build.sh
+    staticPublishPath: dist
+    envVars:
+      - key: SMARTLEARN_API_URL
+        fromService:
+          type: web
+          name: smartlearn-api
+          envVarKey: RENDER_EXTERNAL_URL
