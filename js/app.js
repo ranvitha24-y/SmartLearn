@@ -63,7 +63,7 @@ async function api(path, options = {}) {
       headers: { "Content-Type": "application/json", ...(options.headers || {}) }
     });
   } catch (_) {
-    throw new Error(`Cannot reach SmartLearn backend at ${API_BASE_URL}. Start Flask and check the API_BASE_URL setting in js/app.js.`);
+    throw new Error(`Cannot reach SmartLearnAI backend at ${API_BASE_URL}. Start Flask and check the API_BASE_URL setting in js/app.js.`);
   }
   const payload = await response.json().catch(() => ({}));
   if (!response.ok || payload.success === false) throw new Error(payload.message || `Request failed (${response.status}).`);
@@ -211,7 +211,7 @@ function setupDashboard(user) {
   });
   document.getElementById("delete-account-form").addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!window.confirm("Permanently delete your SmartLearn account and all saved quiz results? This cannot be undone.")) return;
+    if (!window.confirm("Permanently delete your SmartLearnAI account and all saved quiz results? This cannot be undone.")) return;
     const button = event.currentTarget.querySelector("button[type='submit']");
     const message = document.getElementById("delete-account-message");
     button.disabled = true;
